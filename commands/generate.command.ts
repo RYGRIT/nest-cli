@@ -48,6 +48,15 @@ export class GenerateCommand extends AbstractCommand {
         '-c, --collection [collectionName]',
         'Schematics collection to use.',
       )
+      .option(
+        '--type [type]',
+        'Type of resource (e.g., rest, graphql-code-first, etc.)'
+      )
+      .option(
+        '--crud [crud]',
+        'Generate CRUD entry points',
+        (value) => (value === 'false' ? false : true),
+      )
       .action(
         async (
           schematic: string,
@@ -60,6 +69,15 @@ export class GenerateCommand extends AbstractCommand {
 
           if (command.flat !== undefined) {
             options.push({ name: 'flat', value: command.flat });
+          }
+
+          if (command.type !== undefined) {
+            options.push({ name: 'type', value: command.type });
+          }
+
+          const crud = command.crud !== undefined ? command.crud : (command.type !== undefined ? true : undefined);
+          if (crud !== undefined) {
+            options.push({ name: 'crud', value: crud });
           }
 
           options.push({
